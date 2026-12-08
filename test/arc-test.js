@@ -371,3 +371,8 @@ it("arc() edge case with endAngle close to tau", () => {
   const a = arc().innerRadius(55).outerRadius(75).startAngle(0).endAngle(6.283179980513967);
   assertPathEqual(a(), "M0,-75A75,75,0,0,1,0,75A75,75,0,0,1,0,-75L0,-55A55,55,0,0,0,0,55A55,55,0,0,0,0,-55Z");
 });
+
+it("arc() restricts the corner radius when padding makes a sector of π convex", () => {
+  const a = arc().innerRadius(0).outerRadius(100).startAngle(0).endAngle(Math.PI).padAngle(0.05).cornerRadius(50);
+  assertPathEqual(a(), "M0.031,-1.25A49.992,49.992,0,1,1,0.031,1.25L0,0Z");
+});

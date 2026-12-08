@@ -31,6 +31,16 @@ function intersect(x0, y0, x1, y1, x2, y2, x3, y3) {
   return [x0 + t * x10, y0 + t * y10];
 }
 
+// Returns true if the edge (x2, y2)-(x3, y3) turns from the edge (x0, y0)-(x1, y1)
+// by less than π in the direction of the arc, i.e., the two edges bound a
+// convex sector.
+function convex(x0, y0, x1, y1, x2, y2, x3, y3, cw) {
+  var x10 = x1 - x0, y10 = y1 - y0,
+      x32 = x3 - x2, y32 = y3 - y2,
+      t = x10 * y32 - y10 * x32;
+  return (cw ? t : -t) > epsilon * sqrt((x10 * x10 + y10 * y10) * (x32 * x32 + y32 * y32));
+}
+
 // Compute perpendicular offset line of length rc.
 // http://mathworld.wolfram.com/Circle-LineIntersection.html
 function cornerTangents(x0, y0, x1, y1, r1, rc, cw) {
@@ -154,8 +164,10 @@ export default function() {
 
         // Restrict the corner radius according to the sector angle. If this
         // intersection fails, it’s probably because the arc is too small, so
-        // disable the corner radius entirely.
-        if (da < pi) {
+        // disable the corner radius entirely. Padding can make a sector of at
+        // least π convex (e.g., when the inner radius is zero), so also check
+        // the angle between the padded edges.
+        if (da < pi || convex(x00, y00, x01, y01, x10, y10, x11, y11, cw)) {
           if (oc = intersect(x01, y01, x00, y00, x11, y11, x10, y10)) {
             var ax = x01 - oc[0],
                 ay = y01 - oc[1],
