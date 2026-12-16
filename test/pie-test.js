@@ -43,6 +43,21 @@ it("pie(data) coerces the specified value to a number", () => {
   ]);
 });
 
+it("pie(data) preserves the span for subnormal values", () => {
+  const tiny = Number.MIN_VALUE;
+  const p = pie().sort(null).endAngle(6);
+  assert.deepStrictEqual(p([tiny, 2 * tiny, 0]).map(d => [d.startAngle, d.endAngle]), [
+    [0, 2],
+    [2, 6],
+    [6, 6]
+  ]);
+  p.endAngle(-6).padAngle(0.5);
+  assert.deepStrictEqual(p([tiny, tiny]).map(d => [d.startAngle, d.endAngle]), [
+    [0, -3],
+    [-3, -6]
+  ]);
+});
+
 it("pie(data) treats negative values as zero", () => {
   const p = pie();
   assert.deepStrictEqual(p([1, 0, -1]), [
