@@ -16,7 +16,6 @@ export default function() {
     var i,
         n = (data = array(data)).length,
         j,
-        k,
         sum = 0,
         index = new Array(n),
         arcs = new Array(n),
@@ -38,8 +37,11 @@ export default function() {
     else if (sort != null) index.sort(function(i, j) { return sort(data[i], data[j]); });
 
     // Compute the arcs! They are stored in the original data's order.
-    for (i = 0, k = sum ? (da - n * pa) / sum : 0; i < n; ++i, a0 = a1) {
-      j = index[i], v = arcs[j], a1 = a0 + (v > 0 ? v * k : 0) + pa, arcs[j] = {
+    var span = da - n * pa,
+        k = sum ? span / sum : 0,
+        overflow = Number.isFinite(span) && !Number.isFinite(k);
+    for (i = 0; i < n; ++i, a0 = a1) {
+      j = index[i], v = arcs[j], a1 = a0 + (v > 0 ? (overflow ? v / sum * span : v * k) : 0) + pa, arcs[j] = {
         data: data[j],
         index: i,
         value: v,
