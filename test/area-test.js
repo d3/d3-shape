@@ -188,3 +188,9 @@ it("area.lineY1() returns a line derived from the area", () => {
   assert.strictEqual(l.x(), x);
   assert.strictEqual(l.y(), y1);
 });
+
+it("area boundary lines inherit the configured digits", () => {
+  const a = area().digits(1);
+  assert.strictEqual(a.lineY1()([[0, 1.234], [1, 2.345]]), "M0,1.2L1,2.3");
+  assert.strictEqual(a.digits(null).lineX0().digits(), null);
+});

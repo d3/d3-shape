@@ -56,7 +56,7 @@ export default function(x0, y0, y1) {
   }
 
   function arealine() {
-    return line().defined(defined).curve(curve).context(context);
+    return line().defined(defined).curve(curve).context(context).digits(area.digits());
   }
 
   area.x = function(_) {
