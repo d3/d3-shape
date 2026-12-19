@@ -89,11 +89,11 @@ export default function(x0, y0, y1) {
   };
 
   area.lineY1 = function() {
-    return arealine().x(x0).y(y1);
+    return arealine().x(x0).y(y1 || y0);
   };
 
   area.lineX1 = function() {
-    return arealine().x(x1).y(y0);
+    return arealine().x(x1 || x0).y(y0);
   };
 
   area.defined = function(_) {
