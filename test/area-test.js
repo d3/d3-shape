@@ -141,6 +141,11 @@ it("area.lineX0() returns a line derived from the area", () => {
   assert.strictEqual(l.y(), y);
 });
 
+it("area.lineX1() reuses x0 when x1 is null", () => {
+  const a = area().x(d => d[0]);
+  assert.strictEqual(a.lineX1().x(), a.x0());
+});
+
 it("area.lineX1() returns a line derived from the area", () => {
   const defined = function() { return true; };
   const curve = curveCardinal;
@@ -171,6 +176,11 @@ it("area.lineY0() returns a line derived from the area", () => {
   assert.strictEqual(l.context(), context);
   assert.strictEqual(l.x(), x);
   assert.strictEqual(l.y(), y0);
+});
+
+it("area.lineY1() reuses y0 when y1 is null", () => {
+  const a = area().y(d => d[1]);
+  assert.strictEqual(a.lineY1().y(), a.y0());
 });
 
 it("area.lineY1() returns a line derived from the area", () => {
