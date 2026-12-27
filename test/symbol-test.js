@@ -26,6 +26,12 @@ it("symbol().type(f)(…) propagates the context and arguments to the specified 
   assert.deepStrictEqual(actual, expected);
 });
 
+it("symbol() still returns a path after a size accessor throws", () => {
+  const s = symbol(symbolSquare, d => d.size);
+  assert.throws(() => s(null), TypeError);
+  assert.strictEqual(s({size: 4}), "M-1,-1h2v2h-2Z");
+});
+
 it("symbol.size(size) observes the specified size function", () => {
   const size = function(d, i) { return d.z * 2 + i; },
       s = symbol().size(size);

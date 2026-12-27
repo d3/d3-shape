@@ -44,10 +44,9 @@ export default function Symbol(type, size) {
   size = typeof size === "function" ? size : constant(size === undefined ? 64 : +size);
 
   function symbol() {
-    let buffer;
-    if (!context) context = buffer = path();
-    type.apply(this, arguments).draw(context, +size.apply(this, arguments));
-    if (buffer) return context = null, buffer + "" || null;
+    const buffer = context ? null : path();
+    type.apply(this, arguments).draw(buffer || context, +size.apply(this, arguments));
+    if (buffer) return buffer + "" || null;
   }
 
   symbol.type = function(_) {
