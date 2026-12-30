@@ -45,3 +45,18 @@ it("stackOffsetExpand(series, order) observes the specified order", () => {
     [[0 / 9, 5 / 9], [0 / 8, 2 / 8], [0 / 7, 4 / 7]]
   ]);
 });
+
+it("stackOffsetExpand preserves proportions when the column sum overflows", () => {
+  const series = [[[0, 1e308], [0, 2]], [[0, 1e308], [0, 6]]];
+  stackOffsetExpand(series, stackOrderReverse(series));
+  assert.deepStrictEqual(series, [
+    [[0.5, 1], [0.75, 1]],
+    [[0, 0.5], [0, 0.75]]
+  ]);
+});
+
+it("stackOffsetExpand keeps missing values in columns with overflowing totals", () => {
+  const series = [[[0, Number.MAX_VALUE]], [[0, NaN]], [[0, Number.MAX_VALUE / 2]]];
+  stackOffsetExpand(series, stackOrderNone(series));
+  assert.deepStrictEqual(series, [[[0, 2 / 3]], [[2 / 3, NaN]], [[2 / 3, 1]]]);
+});
